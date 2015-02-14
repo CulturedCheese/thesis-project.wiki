@@ -15,3 +15,5 @@
 14. if you get warnings, `show warnings;`
 15. cackle gleefully! then figure out what you've screwed up :) 
 16. you may have lines in there from before when you were testing; if so: `drop table tablename`, and start again at step XX where we create the table. 
+
+For more information on the whole process: http://www.linux.org/threads/databases-with-linux.4222/
