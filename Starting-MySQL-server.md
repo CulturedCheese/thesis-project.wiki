@@ -9,3 +9,9 @@
 8. `use dbname`
 9. `create table` statement with the full table description
 10. `describe table`
+11. check to see if you have any sql 'modes' enabled: `SELECT @@SESSION.sql_mode;`
+12. if so, run `SET SESSION sql_mode = 'modes';`
+13. load the data: `load data infile '~/ghLocal/thesis-project/githubViz/201412export1.csv' into table raw_data_import character set latin1 fields terminated by ',' enclosed by '"' escaped by '\\' lines terminated by '\n' starting by '' ignore 1 lines;`
+14. if you get warnings, `show warnings;`
+15. cackle gleefully! then figure out what you've screwed up :) 
+16. you may have lines in there from before when you were testing; if so: `drop table tablename`, and start again at step XX where we create the table. 
