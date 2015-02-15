@@ -1,0 +1,2 @@
+1. change all angle quotes to straight quotes (this was an issue for someone in Kiev, Ukraine)
+2. delete the user whose name is 'constructor'. his name does odd things when used as a property of an object. 
