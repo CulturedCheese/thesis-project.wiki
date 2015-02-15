@@ -5,3 +5,4 @@
 5. Earth- being put in Texas. Should probably be changed to No Location
 6. Europe- being put in the water outside Europe. should probably be no location.
 7. Sao Paolo and Mexico and others are not being character encoded well, so their location is coming through unintelligibly. 
+8. This is raw user data, which means- you guessed it!- preventing xss attacks. i just went through and manually deleted anything that looked like javascript. while rocking out to my manual labor music. 
