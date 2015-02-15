@@ -3,3 +3,4 @@
 3. Melbourne- is being put in Florida, not Australia
 4. Vancouver- being put by Portland, not Canada
 5. Earth- being put in Texas. Should probably be changed to No Location
+6. Europe- being put in the water outside Europe. should probably be no location.
