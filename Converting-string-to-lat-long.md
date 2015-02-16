@@ -8,13 +8,13 @@ http://geojason.info/2013/a-quick-hack-with-google-fusion-tables-and-geolocation
 6. Set Country to whichever is most accurate- in my case, the data set was worldwide, so I chose International up at the top of this dropdown list. 
 7. Make sure that the 'address' field is the location field, even if it's not an address. 
 8. Click on the 'Show Advanced Options' button
-9. Put the ID field in the 'Title' column. This ensures it will appear in your exports. Also make sure the 'Marker Description' field is set to all columns- this should ensure that all fields appear in your export. 
+9. Put the ID field in the 'Title' column. This ensures it will appear in your exports. This is the only field that will show up by default using this process. Getting other fields to show up will require custom parsing. However, if you use the ID field, you can easily join this new data back in with the existing data. 
 10. Make Map
 11. Save & Continue
 12. The options for saving the map don't have any bearing on the outcome unless privacy and sharing matter to you.
 13. On the map page, scroll down to the bottom of the page. It's not always obvious- use the scroll bar to the right of the page to avoid just scrolling to Antarctica. 
 14. Click the Download KML file link. 
-15. Now you have a file in KML format, with all your data and the new lat/long data! However, the .kml file extension is designed for mapping software, not for analytics or database software. So let's convert it to a csv. You can manually change the file extension to '.xml', but this only partway works. The much easier approach is below. 
+15. Now you have a file in KML format, with the ID and the new lat/long data! However, the .kml file extension is designed for mapping software, not for analytics or database software. So let's convert it to a csv. You can manually change the file extension to '.xml', but this only partway works. The much easier approach is below. 
 16. Open Google Fusion Tables. You don't need to know anything about Fusion Tables. If you haven't used them before: 
   A. Go to Google Drive
   B. Click the New button
@@ -26,4 +26,4 @@ http://geojason.info/2013/a-quick-hack-with-google-fusion-tables-and-geolocation
 18. Wait a minute while it loads.
 19. File -> Download, then just make sure it saves as a csv. 
 20. Open in your favorite (lightweight) text editor, and do a find/replace for all the xml-like formatting around the actual lat/long numbers.
-21. Voila! You now have a csv file with all the same data as before, and new lat/long coordinates!
+21. Voila! You now have a csv file with IDs and new lat/long coordinates!
