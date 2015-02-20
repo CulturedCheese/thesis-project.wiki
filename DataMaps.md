@@ -5,6 +5,7 @@ Detailed information is available on the github page:
 https://github.com/markmarkoh/datamaps
 
 Key properties to know: 
+
 1. `element`: You need to pass in an element property. This is the element on the DOM that the map will be attached to. 
 
 2. `fills`: this is an object that maps from a string to a color. example: `{javascript: 'yellow', python: 'blue'}
