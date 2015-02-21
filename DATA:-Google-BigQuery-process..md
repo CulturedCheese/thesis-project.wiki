@@ -1,3 +1,7 @@
+For a full explanation of how to get started with Google BigQuery, visit: 
+
+http://prestonparry.com/articles/GettingStartedWithGoogleBigQueryAndCloudStorage/ 
+
 1. Create a Google BigQuery account
 2. Create a project
 3. Sign up for an account. Currently they're offering a 60 day free trial account, with $300 worth of credits. This is great because it lets you play around with whatever you want, without worrying about having to pay for it if you accidentally screw things up. It also lets you get a sense of how expensive different things are. Want to run a huge query without limits? Great, do it in your first few weeks, see how much it costs, and adjust from there!
