@@ -1,0 +1,31 @@
+1. Aggregate to count of active repos by user by language using the query below: 
+
+"select 
+  COUNT(DISTINCT(repository_url)) AS activeReposByLang,
+  repository_language,
+  actor_attributes_login,
+  actor_attributes_location
+from [githubarchive:month.201311]
+where
+    (
+      type = 'PushEvent'
+      OR type = 'ForkEvent'
+      OR type = 'PullRequestEvent'
+      OR (type = 'IssuesEvent' AND (payload_action="opened" OR payload_action=="reopened"))
+      OR type = 'WatchEvent'
+      OR type = 'MemberEvent'
+      OR type = 'PublicEvent'
+      OR type = 'ReleaseEvent'
+    )
+    AND repository_language !=''
+    AND repository_url != ''
+group each by 
+  actor_attributes_login,
+  repository_language,
+  actor_attributes_location;
+"
+
+Notes: 
+  A. the group EACH by is a bigquery convention when you have a lot of rows you're grouping by. 
+  B. I expanded the number of events we're tracking. this did not substantially increase the number of rows in the dataset, signaling that while it may have increased the number of active repos for a given user for a given language, it was unlikely to have added a new user/language combination to the data set. 
+  C. The result of this is what was GroupedUsers2 in my initial MySQL results. This bypasses one more of the aggregation steps and puts it on BigQuery, which is clearly a lot faster and better able to store results than MySQL. 
