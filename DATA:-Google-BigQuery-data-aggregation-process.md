@@ -40,9 +40,15 @@ LINES TERMINATED BY '\n'
 
 Notes: this does not export the headers. We need to type those in manually. 
 
-3. 
+3. Upload placesWithGeo data to BigQuery. 
+Note: 
+  A. do not try to export the point column. 
+  B. inspect the data before uploading: there's some weird newline character in the first row. 
+  C. It will spit out a number of errors because things aren't formatted according to expectations. just fix each one as it pops up. 
+  D. Do not include headers
 
 
-3. Aggregate to the country level from the user-entered input string. 
+
+4. Aggregate to the country level from the user-entered input string. 
 Notes: 
   A. I'll need to copy in my PlacesWithGeo table to map from user string to country. 
