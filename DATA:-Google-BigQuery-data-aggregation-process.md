@@ -40,12 +40,21 @@ LINES TERMINATED BY '\n'
 
 Notes: this does not export the headers. We need to type those in manually. 
 
-3. Upload placesWithGeo data to BigQuery. 
+3. Upload placesWithGeo data to BigQuery. We did not end up using this step. 
 Note: 
   A. do not try to export the point column. 
   B. inspect the data before uploading: there's some weird newline character in the first row. 
   C. It will spit out a number of errors because things aren't formatted according to expectations. just fix each one as it pops up. 
   D. Do not include headers
+
+4. Export tables from BigQuery to Google Cloud Storage
+Notes: filenames must end with a .csv in the box you type in. specifying a csv filetype in the dropdown above the field is not enough. 
+
+5. Download from Cloud Storage
+
+6. Create tables in MySQL database:
+
+7. Load data from files into new tables:
 
 
 
