@@ -29,3 +29,8 @@ Notes:
   A. the group EACH by is a bigquery convention when you have a lot of rows you're grouping by. 
   B. I expanded the number of events we're tracking. this did not substantially increase the number of rows in the dataset, signaling that while it may have increased the number of active repos for a given user for a given language, it was unlikely to have added a new user/language combination to the data set. 
   C. The result of this is what was GroupedUsers2 in my initial MySQL results. This bypasses one more of the aggregation steps and puts it on BigQuery, which is clearly a lot faster and better able to store results than MySQL. 
+
+
+2. Aggregate to the country level from the user-entered input string. 
+Notes: 
+  A. I'll need to copy in my PlacesWithGeo table to map from user string to country. 
