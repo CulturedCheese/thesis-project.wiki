@@ -31,6 +31,18 @@ Notes:
   C. The result of this is what was GroupedUsers2 in my initial MySQL results. This bypasses one more of the aggregation steps and puts it on BigQuery, which is clearly a lot faster and better able to store results than MySQL. 
 
 
-2. Aggregate to the country level from the user-entered input string. 
+2. Save MySQL placesWithGeo data to a file to upload to BigQuery
+SELECT * FROM placesWithGeo
+INTO OUTFILE '~/ghLocal/thesis-project/db/placesWithGeoExportForBigQuery.csv'
+FIELDS TERMINATED BY ','
+ENCLOSED BY '"'
+LINES TERMINATED BY '\n'
+
+Notes: this does not export the headers. We need to type those in manually. 
+
+3. 
+
+
+3. Aggregate to the country level from the user-entered input string. 
 Notes: 
   A. I'll need to copy in my PlacesWithGeo table to map from user string to country. 
