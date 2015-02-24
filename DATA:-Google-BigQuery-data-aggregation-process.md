@@ -83,6 +83,44 @@ If the mode is not blank:
 `SET GLOBAL sql_mode = '';
 SET SESSION sql_mode = '';`
 
+8. Copy over existing placesWithGeo table: 
+`CREATE TABLE ghdb2.placesWithGeo SELECT * FROM ghdb.placesWithGeo;`
+
+9. Add countryCode to the users table:
+`CREATE TABLE 13UsersWithCountries 
+  SELECT MAX(activeReposByLang) AS activeReposByLang, repository_language, actor_attributes_login, actor_attributes_location, countryCode
+  FROM 13raw_data_import AS users 
+    LEFT OUTER JOIN placesWithGeo AS places 
+      ON users.actor_attributes_location = places.user_location;
+  GROUP BY actor_attributes_login, repository_language;`
+
+Notes: 
+  A. While doing a LEFT OUTER JOIN, SQL will duplicate rows if that row matches multiple rows in the right table. 
+  B. Our dataset should avoid this (the places table is technically unique), but it is, in fact, duplicating rows. 
+  C. We might be able to reduce this occurrence (and reduce query time) by going back to placesWithGeo and selecting only distinct from it.
+  D. What we did here was to group by the actor_attributes_login (userID), and then take the MAX of their activeRepoCount (which should really be the only value in their activeRepoCount. 
+  E. This query takes a long time to run. Anywhere from 45 minutes to two hours. There are a number of ways we could optimize this in the future: 
+    a. Select distinct from places (though it should already be distinct, MySQL for some reason does not think that it is)
+    b. Run this join in Google BigQuery
+    c. Try running this join against a smaller subset of the 1000 most popular places. Then for the users that fails on, run the full join.
+    d. Remove all the users who have a NULL location from this computation. 
+  F. Be sure to rename aggregated columns. If you don't rename the column you're pulling for MAX(activeReposByLang), it becomes challenging to select that column in future queries. Possible, but needlessly challenging when you can just type in the "AS activeReposByLang" part in a second or two. 
+
+
+9. Aggregate from user to country level:
+`CREATE TABLE countriesResults
+  SELECT 
+    COUNT(actor_attributes_login) AS programmerCount, 
+    SUM(activeReposByLang) AS repoCount, 
+    repository_language, 
+    countryCode 
+  FROM raw_data_import AS users 
+  LEFT OUTER JOIN placesWithGeo AS places 
+    ON users.actor_attributes_location = places.user_location 
+  GROUP BY countryCode, repository_language;
+`
+Notes: this query took my computer about 45 minutes to execute. 
+
 
 4. Aggregate to the country level from the user-entered input string. 
 Notes: 
