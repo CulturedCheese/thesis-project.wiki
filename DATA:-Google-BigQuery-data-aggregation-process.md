@@ -53,8 +53,21 @@ Notes: filenames must end with a .csv in the box you type in. specifying a csv f
 5. Download from Cloud Storage
 
 6. Create tables in MySQL database:
+sql statement to create the table:
+`CREATE TABLE usersByLang (
+  activeReposByLang INT(10),
+  repository_language VARCHAR(100),
+  actor_attributes_login VARCHAR(255),
+  actor_attributes_location VARCHAR(255),
+  ID int(10) NOT NULL auto_increment,
+PRIMARY KEY (ID));`
+
+command line command to create the table from the sql statement file:
+`mysql -u root dbname < path/to/schema.sql`
+
 
 7. Load data from files into new tables:
+Notes: MAKE SURE sql_mode is set to blank. 
 
 
 
