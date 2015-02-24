@@ -54,7 +54,7 @@ Notes: filenames must end with a .csv in the box you type in. specifying a csv f
 
 6. Create tables in MySQL database:
 sql statement to create the table:
-`CREATE TABLE usersByLang (
+`CREATE TABLE raw_data_import (
   activeReposByLang INT(10),
   repository_language VARCHAR(100),
   actor_attributes_login VARCHAR(255),
@@ -67,8 +67,21 @@ command line command to create the table from the sql statement file:
 
 
 7. Load data from files into new tables:
-Notes: MAKE SURE sql_mode is set to blank. 
+`-- this loads our user-aggregated data from BigQuery to raw_data_import
+load data infile '~/ghLocal/thesis-project/db2/201311_all_data_grouped_to_user_by_lang.csv' 
+into table raw_data_import 
+character set latin1 
+fields terminated by ',' 
+enclosed by '"' 
+lines terminated by '\n';`
 
+Notes: MAKE SURE sql_mode is set to blank. 
+`SELECT @@GLOBAL.sql_mode;
+SELECT @@SESSION.sql_mode;`
+
+If the mode is not blank: 
+`SET GLOBAL sql_mode = '';
+SET SESSION sql_mode = '';`
 
 
 4. Aggregate to the country level from the user-entered input string. 
