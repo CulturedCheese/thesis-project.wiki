@@ -108,20 +108,12 @@ Notes:
 
 
 9. Aggregate from user to country level:
-`CREATE TABLE countriesResults
-  SELECT 
-    COUNT(actor_attributes_login) AS programmerCount, 
-    SUM(activeReposByLang) AS repoCount, 
-    repository_language, 
-    countryCode 
-  FROM raw_data_import AS users 
-  LEFT OUTER JOIN placesWithGeo AS places 
-    ON users.actor_attributes_location = places.user_location 
+`CREATE TABLE countries
+  SELECT replace(replace(countryCode,char(10),''),char(13),'') AS countryCode, SUM(activeReposByLang) AS activeRepos, COUNT(actor_attributes_login) AS activeProgrammers, repository_language
+  FROM 13users
   GROUP BY countryCode, repository_language;
 `
-Notes: this query took my computer about 45 minutes to execute. 
-
-
-4. Aggregate to the country level from the user-entered input string. 
 Notes: 
-  A. I'll need to copy in my PlacesWithGeo table to map from user string to country. 
+  A. this is super quick to run once you've got the countryCode in the users table.
+  B. There is some kind of an error in the placesWithGeo table that has both 'US' and 'US' with a newline character as options. This clearly prevents us from aggregating correctly, so that's why we're doing the SELECT replace() stuff above. char 10 and 13 are both newline characters. 
+  C. This is now one of our complete datasets!
