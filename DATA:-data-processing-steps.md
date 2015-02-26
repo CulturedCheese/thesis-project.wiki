@@ -126,3 +126,6 @@ mysql> CREATE TABLE yearlyGrowth2 SELECT countryCode, COUNT(DISTINCT(actor_attri
 
 mysql> CREATE TABLE yoyGrowth SELECT yearlyGrowth.countryCode, yearlyGrowth.activeProgrammers AS programmers2014, yearlyGrowth2.activeProgrammers AS programmers2013 FROM yearlyGrowth INNE
 Query OK, 186 rows a
+
+11. aggregate to languages: 
+CREATE TABLE languages SELECT repository_language AS language, COUNT(DISTINCT(actor_attributes_login)) AS activeProgrammers FROM 14users GROUP BY language ORDER BY activeProgrammers;
