@@ -117,3 +117,12 @@ Notes:
   A. this is super quick to run once you've got the countryCode in the users table.
   B. There is some kind of an error in the placesWithGeo table that has both 'US' and 'US' with a newline character as options. This clearly prevents us from aggregating correctly, so that's why we're doing the SELECT replace() stuff above. char 10 and 13 are both newline characters. 
   C. This is now one of our complete datasets!
+
+10. To aggregate to yoyGrowth: 
+
+mysql> CREATE TABLE yearlyGrowth SELECT countryCode, COUNT(DISTINCT(actor_attributes_login)) AS activeProgrammers FROM 14users GROUP BY countryCode;
+
+mysql> CREATE TABLE yearlyGrowth2 SELECT countryCode, COUNT(DISTINCT(actor_attributes_login)) AS activeProgrammers FROM 13users GROUP BY countryCode;
+
+mysql> CREATE TABLE yoyGrowth SELECT yearlyGrowth.countryCode, yearlyGrowth.activeProgrammers AS programmers2014, yearlyGrowth2.activeProgrammers AS programmers2013 FROM yearlyGrowth INNE
+Query OK, 186 rows a
