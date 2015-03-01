@@ -129,3 +129,10 @@ Query OK, 186 rows a
 
 11. aggregate to languages: 
 CREATE TABLE languages SELECT repository_language AS language, COUNT(DISTINCT(actor_attributes_login)) AS activeProgrammers FROM 14users GROUP BY language ORDER BY activeProgrammers;
+
+12. grab the top developers in each language for each country: 
+<application>/dataProcessing/topDevsByCountry
+
+13. set up github oauth
+
+14. grab the avatar urls from github. 
